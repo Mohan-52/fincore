@@ -1,0 +1,25 @@
+server:
+  port: 8090
+spring:
+  application:
+    name: loans
+
+  profiles:
+    active: "prod"
+
+
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/loans_db
+    username: postgres
+    password: King@2025
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  config:
+    import: "optional:configserver:http://localhost:8071/"
+
+
