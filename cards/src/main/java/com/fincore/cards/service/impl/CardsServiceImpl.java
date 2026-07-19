@@ -9,14 +9,16 @@ import com.fincore.cards.exception.ResourceNotFoundException;
 import com.fincore.cards.mapper.CardsMapper;
 import com.fincore.cards.repository.CardsRepository;
 import com.fincore.cards.service.ICardsService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 import java.util.Random;
 
 @Service
+@RequiredArgsConstructor
 public class CardsServiceImpl implements ICardsService {
-    private CardsRepository cardsRepository;
+    private final CardsRepository cardsRepository;
 
     /**
      * @param mobileNumber - Mobile Number of the Customer
