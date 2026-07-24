@@ -43,9 +43,10 @@ eureka:
     serviceUrl:
       defaultZone: http://localhost:8070/eureka/
 
-info:
   instance:
     preferIpAddress: true
+
+info:
   app:
     name: "loans"
     description: "fincore loans applications"
