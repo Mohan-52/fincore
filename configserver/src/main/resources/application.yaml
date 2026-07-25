@@ -7,7 +7,7 @@ spring:
     name: configserver
 
   profiles:
-    active: native #git
+    active: git
   cloud:
     config:
       server:

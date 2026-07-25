@@ -22,11 +22,11 @@ services:
     extends:
       service: microservice-configserver-config
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/accounts_db
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
 
 
       # Common PostgreSQL Configuration
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/accounts_db
       SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: King@2025
