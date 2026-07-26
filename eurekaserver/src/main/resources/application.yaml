@@ -8,16 +8,26 @@ management:
   endpoints:
     web:
       exposure:
-        includes: "*"
-  health:
-    readiness-state:
-      enabled: true
-    liveness-state:
-      enabled: true
+        include: "*"
+
   endpoint:
     health:
       probes:
         enabled: true
 
+  health:
+    readiness-state:
+      enabled: true
+    liveness-state:
+      enabled: true
+
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
 server:
   port: 8070
+
+logging:
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
