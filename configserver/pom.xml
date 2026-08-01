@@ -80,7 +80,7 @@
 				<version>3.5.1</version>
 				<configuration>
 					<to>
-						<image>mohan-52/${project.artifactId}:s11</image>
+						<image>mohan-52/${project.artifactId}:s12</image>
 					</to>
 				</configuration>
 			</plugin>
