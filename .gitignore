@@ -1,0 +1,17 @@
+# MinIO runtime data
+docker-compose/prod/.data/
+
+# IDE
+.idea/
+.vscode/
+
+# Build output
+**/target/
+**/build/
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.*
