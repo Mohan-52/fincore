@@ -1,7 +1,10 @@
 package com.fincore.accounts.controller;
 
-import com.fincore.accounts.dto.CustomerDetailsDto;
+import com.fincore.accounts.dto.CustomerDto;
+import com.fincore.accounts.dto.CustomerStatusDto;
 import com.fincore.accounts.dto.ErrorResponseDto;
+import com.fincore.accounts.dto.ResponseDto;
+import com.fincore.accounts.entity.Customer;
 import com.fincore.accounts.service.ICustomersService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -9,57 +12,58 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
-import org.apache.http.HttpStatus;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Tag(
-        name = "REST API for Customers in EazyBank",
-        description = "REST APIs in EazyBank to FETCH customer details"
+        name = "REST API for Customers in Fincore",
+        description = "REST APIs in Fincore to FETCH customer details"
 )
 @RestController
-@RequestMapping(path="/api", produces = {MediaType.APPLICATION_JSON_VALUE})
-@Validated
+@RequestMapping(path="/api/customers", produces = {MediaType.APPLICATION_JSON_VALUE})
+@RequiredArgsConstructor
 public class CustomerController {
     private static final Logger logger= LoggerFactory.getLogger(CustomerController.class);
     private final ICustomersService iCustomersService;
 
-    public CustomerController(ICustomersService iCustomersService){
-        this.iCustomersService = iCustomersService;
+    @PostMapping
+    public ResponseDto createCustomer(@Valid @RequestBody CustomerDto request){
+         Customer savedCustomer= iCustomersService.createCustomer(request);
+         return new ResponseDto(HttpStatus.CREATED.getReasonPhrase(),"Customer Successfully created with id "+savedCustomer.getId());
     }
 
-    @Operation(
-            summary = "Fetch Customer Details REST API",
-            description = "REST API to fetch Customer details based on a mobile number"
-    )
-    @ApiResponses({
-            @ApiResponse(
-                    responseCode = "200",
-                    description = "HTTP Status OK"
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "HTTP Status Internal Server Error",
-                    content = @Content(
-                            schema = @Schema(implementation = ErrorResponseDto.class)
-                    )
-            )
+    @GetMapping("/{customerId}")
+    public CustomerDto getCustomerById(@PathVariable Long customerId){
+        return iCustomersService.getCustomerById(customerId);
     }
-    )
-    @GetMapping("/fetchCustomerDetails")
-    public ResponseEntity<CustomerDetailsDto> fetchCustomerDetails(@RequestHeader("fincore-correlation-id") String correlationId,
-                                                                   @RequestParam
-                                                                   @Pattern(regexp="(^$|[0-9]{10})",message = "Mobile number must be 10 digits")
-                                                                   String mobileNumber){
-        logger.debug("fetchCustomerDetails method start");
-        CustomerDetailsDto customerDetailsDto = iCustomersService.fetchCustomerDetails(mobileNumber, correlationId);
-        logger.debug("fetchCustomerDetails method end");
-        return ResponseEntity.status(HttpStatus.SC_OK).body(customerDetailsDto);
 
+    @GetMapping
+    public List<CustomerDto> getAllCustomer(){
+        return iCustomersService.getAllCustomers();
     }
+
+    @PutMapping("/{customerId}")
+    public ResponseDto updateCustomer(@PathVariable Long customerId,@RequestBody CustomerDto request){
+        iCustomersService.updateCustomer(customerId, request);
+        return new ResponseDto(HttpStatus.OK.getReasonPhrase(),"Customer Successfully updated");
+    }
+
+    @PatchMapping("/{customerId}/status")
+    public ResponseDto updateCustomerStatus(@PathVariable Long customerId, @RequestBody CustomerStatusDto statusDto){
+        iCustomersService.updateCustomerStatus(customerId, statusDto.status());
+        return new ResponseDto(HttpStatus.OK.getReasonPhrase(), "Status successfully updated");
+    }
+
+
+
 }

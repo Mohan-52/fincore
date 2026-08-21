@@ -1,41 +1,46 @@
 package com.fincore.accounts.dto;
-
-import io.swagger.v3.oas.annotations.media.Schema;
+import com.fincore.accounts.constants.CustomerStatus;
 import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
-import lombok.Data;
 
-@Data
-@Schema(
-        name = "Customer",
-        description = "Schema to hold Customer and Account information"
-)
-public class CustomerDto {
+import java.time.LocalDate;
 
-    @Schema(
-            description = "Name of the customer", example = "Eazy Bytes"
-    )
-    @NotEmpty(message = "Name can not be a null or empty")
-    @Size(min = 5, max = 30, message = "The length of the customer name should be between 5 and 30")
-    private String name;
+public record CustomerDto(
 
-    @Schema(
-            description = "Email address of the customer", example = "tutor@eazybytes.com"
-    )
-    @NotEmpty(message = "Email address can not be a null or empty")
-    @Email(message = "Email address should be a valid value")
-    private String email;
+        @NotBlank(message = "First name cannot be blank")
+        String firstName,
 
-    @Schema(
-            description = "Mobile Number of the customer", example = "9345432123"
-    )
-    @Pattern(regexp = "(^$|[0-9]{10})", message = "Mobile number must be 10 digits")
-    private String mobileNumber;
+        @NotBlank(message = "Last name cannot be blank")
+        String lastName,
 
-    @Schema(
-            description = "Account details of the Customer"
-    )
-    private AccountsDto accountsDto;
-}
+        @Email(message = "Please enter a valid email")
+        String email,
+
+        @Pattern(
+                regexp = "^[6-9][0-9]{9}$",
+                message = "Please enter a valid phone number"
+        )
+        String phoneNumber,
+
+        @Past(message = "Date of birth must be in the past")
+        LocalDate dateOfBirth,
+
+        @NotBlank(message = "Address cannot be blank")
+        String address,
+
+        @NotBlank(message = "City cannot be blank")
+        String city,
+
+        @NotBlank(message = "State cannot be blank")
+        String state,
+
+        @Pattern(
+                regexp = "^[1-9][0-9]{5}$",
+                message = "Please enter a valid PIN code"
+        )
+        String postalCode,
+
+        CustomerStatus status
+) {}

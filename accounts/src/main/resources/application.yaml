@@ -5,12 +5,8 @@ spring:
   application:
     name: accounts
 
-  profiles:
-    active: "prod"
-
-
   datasource:
-    url: jdbc:postgresql://localhost:5433/accounts_db
+    url: jdbc:postgresql://localhost:5432/accounts_db
     username: postgres
     password: King@2025
 
@@ -20,93 +16,135 @@ spring:
     show-sql: true
 
 
-  config:
-    import: "optional:configserver:http://localhost:8071/"
-
-  cloud:
-    openfeign:
-      circuitbreaker:
-        enabled: true
-    function:
-      definition: updateCommunication
-    stream:
-      bindings:
-        updateCommunication-in-0:
-          destination: communication-sent
-          group: ${spring.application.name}
-        sendCommunication-out-0:
-          destination: send-communication
-      kafka:
-        binder:
-          brokers:
-            - localhost:9092
 
 
 
-management:
-  endpoints:
-    web:
-      exposure:
-        include: "*"
-  endpoint:
-    shutdown:
-      access: unrestricted
-  info:
-    env:
-      enabled: true
-  metrics:
-    tags:
-      application: ${spring.application.name}
-
-
-eureka:
-  instance:
-    preferIpAddress: true
-  client:
-    fetchRegistry: true
-    registerWithEureka: true
-    serviceUrl:
-      defaultZone: http://localhost:8070/eureka/
 
 
 
-info:
-  app:
-    name: "accounts"
-    description: "Fincore Accounts Application"
-    version: "1.0.0"
 
-logging:
-  level:
-    com:
-      fincore:
-        accounts: DEBUG
-  pattern:
-    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
 
-resilience4j.circuitbreaker:
-  configs:
-    default:
-      slidingWindowSize: 10
-      permittedNumberOfCallsInHalfOpenState: 2
-      failureRateThreshold: 50
-      waitDurationInOpenState: 10000
 
-resilience4j.retry:
-  configs:
-    default:
-      maxAttempts: 3
-      waitDuration: 100
-      enableExponentialBackoff: true
-      exponentialBackoffMultiplier: 2
-      ignoreExceptions:
-        - java.lang.NullPointerException
-      retryExceptions:
-        - java.util.concurrent.TimeoutException
 
-resilience4j.ratelimiter:
-  configs:
-    default:
-      timeoutDuration: 1000
-      limitRefreshPeriod: 5000
-      limitForPeriod: 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#  profiles:
+#    active: "prod"
+#
+#
+#  datasource:
+#    url: jdbc:postgresql://localhost:5433/accounts_db
+#    username: postgres
+#    password: King@2025
+#
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+#
+#
+#  config:
+#    import: "optional:configserver:http://localhost:8071/"
+#
+#  cloud:
+#    openfeign:
+#      circuitbreaker:
+#        enabled: true
+#    function:
+#      definition: updateCommunication
+#    stream:
+#      bindings:
+#        updateCommunication-in-0:
+#          destination: communication-sent
+#          group: ${spring.application.name}
+#        sendCommunication-out-0:
+#          destination: send-communication
+#      kafka:
+#        binder:
+#          brokers:
+#            - localhost:9092
+#
+#
+#
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: "*"
+#  endpoint:
+#    shutdown:
+#      access: unrestricted
+#  info:
+#    env:
+#      enabled: true
+#  metrics:
+#    tags:
+#      application: ${spring.application.name}
+
+
+#eureka:
+#  instance:
+#    preferIpAddress: true
+#  client:
+#    fetchRegistry: true
+#    registerWithEureka: true
+#    serviceUrl:
+#      defaultZone: http://localhost:8070/eureka/
+#
+#
+#
+#info:
+#  app:
+#    name: "accounts"
+#    description: "Fincore Accounts Application"
+#    version: "1.0.0"
+#
+#logging:
+#  level:
+#    com:
+#      fincore:
+#        accounts: DEBUG
+#  pattern:
+#    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
+#
+#resilience4j.circuitbreaker:
+#  configs:
+#    default:
+#      slidingWindowSize: 10
+#      permittedNumberOfCallsInHalfOpenState: 2
+#      failureRateThreshold: 50
+#      waitDurationInOpenState: 10000
+#
+#resilience4j.retry:
+#  configs:
+#    default:
+#      maxAttempts: 3
+#      waitDuration: 100
+#      enableExponentialBackoff: true
+#      exponentialBackoffMultiplier: 2
+#      ignoreExceptions:
+#        - java.lang.NullPointerException
+#      retryExceptions:
+#        - java.util.concurrent.TimeoutException
+#
+#resilience4j.ratelimiter:
+#  configs:
+#    default:
+#      timeoutDuration: 1000
+#      limitRefreshPeriod: 5000
+#      limitForPeriod: 1

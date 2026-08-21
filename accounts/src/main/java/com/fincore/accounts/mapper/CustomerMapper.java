@@ -1,28 +1,37 @@
 package com.fincore.accounts.mapper;
 
-import com.fincore.accounts.dto.CustomerDetailsDto;
+import com.fincore.accounts.constants.CustomerStatus;
 import com.fincore.accounts.dto.CustomerDto;
 import com.fincore.accounts.entity.Customer;
 
 public class CustomerMapper {
-    public static CustomerDto mapToCustomerDto(Customer customer, CustomerDto customerDto) {
-        customerDto.setName(customer.getName());
-        customerDto.setEmail(customer.getEmail());
-        customerDto.setMobileNumber(customer.getMobileNumber());
-        return customerDto;
-    }
-
-    public static CustomerDetailsDto mapToCustomerDetailsDto(Customer customer, CustomerDetailsDto customerDetailsDto) {
-        customerDetailsDto.setName(customer.getName());
-        customerDetailsDto.setEmail(customer.getEmail());
-        customerDetailsDto.setMobileNumber(customer.getMobileNumber());
-        return customerDetailsDto;
-    }
-
     public static Customer mapToCustomer(CustomerDto customerDto, Customer customer) {
-        customer.setName(customerDto.getName());
-        customer.setEmail(customerDto.getEmail());
-        customer.setMobileNumber(customerDto.getMobileNumber());
-        return customer;
+       customer.setFirstName(customerDto.firstName());
+       customer.setLastName(customerDto.lastName());
+       customer.setEmail(customerDto.email());
+       customer.setPhoneNumber(customerDto.phoneNumber());
+       customer.setDateOfBirth(customerDto.dateOfBirth());
+       customer.setPostalCode(customerDto.postalCode());
+       customer.setCity(customerDto.city());
+       customer.setAddress(customerDto.address());
+       customer.setState(customerDto.state());
+       customer.setStatus(CustomerStatus.ACTIVE);
+
+       return customer;
+    }
+
+    public static CustomerDto mapToDto(Customer customer){
+       return new CustomerDto(
+               customer.getFirstName(),
+               customer.getLastName(),
+               customer.getEmail(),
+               customer.getPhoneNumber(),
+               customer.getDateOfBirth(),
+               customer.getPostalCode(),
+               customer.getCity(),
+               customer.getAddress(),
+               customer.getState(),
+               customer.getStatus()
+       );
     }
 }

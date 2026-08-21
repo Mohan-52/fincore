@@ -1,5 +1,6 @@
 package com.fincore.accounts.entity;
 
+import com.fincore.accounts.constants.CustomerStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -19,9 +20,6 @@ public class Customer extends BaseEntity{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @Column(nullable = false, unique = true)
-    private String customerNumber;
 
     @Column(nullable = false)
     private String firstName;

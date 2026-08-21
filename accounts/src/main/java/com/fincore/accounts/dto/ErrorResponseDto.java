@@ -6,7 +6,6 @@ import lombok.Data;
 import org.springframework.http.HttpStatus;
 
 import java.time.LocalDateTime;
-
 @Data
 @AllArgsConstructor
 @Schema(
@@ -34,5 +33,4 @@ public class ErrorResponseDto {
             description = "Time representing when the error happened"
     )
     private LocalDateTime errorTime;
-
 }

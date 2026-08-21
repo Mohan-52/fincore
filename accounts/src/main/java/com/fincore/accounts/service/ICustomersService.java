@@ -1,12 +1,17 @@
 package com.fincore.accounts.service;
 
-import com.fincore.accounts.dto.CustomerDetailsDto;
+
+import com.fincore.accounts.constants.CustomerStatus;
+import com.fincore.accounts.dto.CustomerDto;
+import com.fincore.accounts.entity.Customer;
+
+import java.util.List;
 
 public interface ICustomersService {
-    /**
-     *
-     * @param mobileNumber - Input Mobile Number
-     * @return Customer Details based on a given mobileNumber
-     */
-    CustomerDetailsDto fetchCustomerDetails(String mobileNumber, String correlationId);
+
+    Customer createCustomer(CustomerDto request);
+    List<CustomerDto> getAllCustomers();
+    CustomerDto getCustomerById(Long customerId);
+    Customer updateCustomer(Long customerId,CustomerDto request);
+    Customer updateCustomerStatus(Long customerId, CustomerStatus status);
 }
