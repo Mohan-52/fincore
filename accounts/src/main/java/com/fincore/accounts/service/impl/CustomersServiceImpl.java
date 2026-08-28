@@ -1,12 +1,16 @@
 package com.fincore.accounts.service.impl;
 
 import com.fincore.accounts.constants.CustomerStatus;
+import com.fincore.accounts.dto.AccountsResponseDto;
 import com.fincore.accounts.dto.CustomerDto;
+import com.fincore.accounts.entity.Accounts;
 import com.fincore.accounts.entity.Customer;
-import com.fincore.accounts.exception.CustomerAlreadyExistsException;
+import com.fincore.accounts.exception.ResourceAlreadyExistsException;
 import com.fincore.accounts.exception.InvalidStatusTransitionException;
 import com.fincore.accounts.exception.ResourceNotFoundException;
+import com.fincore.accounts.mapper.AccountsMapper;
 import com.fincore.accounts.mapper.CustomerMapper;
+import com.fincore.accounts.repository.AccountsRepository;
 import com.fincore.accounts.repository.CustomerRepository;
 import com.fincore.accounts.service.ICustomersService;
 
@@ -20,11 +24,12 @@ import java.util.List;
 public class CustomersServiceImpl implements ICustomersService {
 
     private final CustomerRepository customerRepository;
+    private final AccountsRepository accountsRepository;
 
     @Override
     public Customer createCustomer(CustomerDto request) {
         if(customerRepository.existsByPhoneNumberOrEmail(request.phoneNumber(), request.email())){
-            throw new CustomerAlreadyExistsException("Customer already exists with phone number "+request.phoneNumber()+" or email "+request.email()+" please provide valid details");
+            throw new ResourceAlreadyExistsException("Customer already exists with phone number "+request.phoneNumber()+" or email "+request.email()+" please provide valid details");
         }
 
         Customer customer=CustomerMapper.mapToCustomer(request, new Customer());
@@ -60,7 +65,7 @@ public class CustomersServiceImpl implements ICustomersService {
                 customerDto.email(),
                 customerId)) {
 
-            throw new CustomerAlreadyExistsException(
+            throw new ResourceAlreadyExistsException(
                     "Customer already exists with the given phone number or email"
             );
         }
@@ -94,6 +99,14 @@ public class CustomersServiceImpl implements ICustomersService {
 
     }
 
+    @Override
+    public List<AccountsResponseDto> getCustomerAccounts(Long customerId){
+        return accountsRepository.findByCustomerId(customerId)
+                .stream()
+                .map(AccountsMapper::mapTODto)
+                .toList();
+    }
+
     private void validateStatusTransition(CustomerStatus current, CustomerStatus requested){
         if (current == CustomerStatus.CLOSED) {
             throw new InvalidStatusTransitionException(
@@ -110,6 +123,7 @@ public class CustomersServiceImpl implements ICustomersService {
 
 
     }
+
 
 }
 

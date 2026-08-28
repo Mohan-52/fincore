@@ -1,6 +1,11 @@
 package com.fincore.accounts.controller;
 
 
+import com.fincore.accounts.dto.*;
+import com.fincore.accounts.entity.Accounts;
+import com.fincore.accounts.entity.Beneficiary;
+import com.fincore.accounts.service.IAccountsService;
+import com.fincore.accounts.service.IBeneficiaryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -21,14 +26,32 @@ import org.springframework.web.bind.annotation.*;
 import java.util.concurrent.TimeoutException;
 
 @RestController
-@RequestMapping(path = "/api", produces = {MediaType.APPLICATION_JSON_VALUE})
+@RequestMapping(path = "/api/accounts", produces = {MediaType.APPLICATION_JSON_VALUE})
 @RequiredArgsConstructor
 public class AccountController {
 
     private static final Logger logger= LoggerFactory.getLogger(AccountController.class);
-   // private final IAccountsService iAccountsService;
-   // private final AccountsContactInfoDto accountsContactInfoDto;
-    private final Environment environment;
+    private final IAccountsService iAccountsService;
+
+
+    @PostMapping
+    public ResponseEntity<ResponseDto> createAccount(@RequestBody CreateAccountRequestDto requestDto){
+        Accounts account=iAccountsService.createAccount(requestDto);
+        return new ResponseEntity<>(new ResponseDto(HttpStatus.CREATED.getReasonPhrase(), "Account successfully created with account number "+account.getAccountNumber()), HttpStatus.CREATED);
+    }
+
+    @GetMapping("/{accountNumber}")
+    public AccountsResponseDto getAccount(@PathVariable String accountNumber){
+        return iAccountsService.getAccountById(accountNumber);
+    }
+
+    @PatchMapping("/{accountNumber}/status")
+    public ResponseEntity<ResponseDto> updateAccountStatus(@PathVariable String accountNumber, @RequestBody AccountStatusDto request){
+        Accounts savedAccount= iAccountsService.updateAccountStatus(accountNumber, request.accountStatus());
+        return new ResponseEntity<>(new ResponseDto(HttpStatus.OK.getReasonPhrase(), "Account successfully updated with status "+savedAccount.getStatus().toString()), HttpStatus.OK);
+    }
+
+
 
 
 

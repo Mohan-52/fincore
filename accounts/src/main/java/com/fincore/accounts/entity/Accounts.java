@@ -46,9 +46,6 @@ public class Accounts extends BaseEntity{
     @Column(nullable = false)
     private Long reservedAmount;
 
-    @Column(nullable = false)
-    private Long minimumBalance;
-
     @Column(nullable = false, length = 3)
     private String currency;
 }

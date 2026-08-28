@@ -24,10 +24,10 @@ public class Beneficiary extends BaseEntity{
     private Long id;
 
     @Column(name = "customer_id", nullable = false)
-    private Long customerId;
+    private Long customerId; // beneficiary owner
 
     @Column(name = "account_id", nullable = false)
-    private Long accountId;
+    private Long accountId; // source account
 
     @Column(nullable = false)
     private String name;

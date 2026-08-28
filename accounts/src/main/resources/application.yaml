@@ -15,6 +15,19 @@ spring:
       ddl-auto: update
     show-sql: true
 
+fincore:
+  transaction-limits:
+    savings:
+      daily-transfer: 20000000
+      per-transaction: 10000000
+      daily-withdrawal: 5000000
+      daily-deposit: 50000000
+    current:
+      daily-transfer: 100000000
+      per-transaction: 50000000
+      daily-withdrawal: 25000000
+      daily-deposit: 200000000
+
 
 
 

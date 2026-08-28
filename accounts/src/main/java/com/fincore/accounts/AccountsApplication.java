@@ -1,6 +1,7 @@
 package com.fincore.accounts;
 
 
+import com.fincore.accounts.dto.FinCoreTransactionLimits;
 import io.swagger.v3.oas.annotations.ExternalDocumentation;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.info.Contact;
@@ -33,6 +34,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 				url = "https://www.eazybytes.com/swagger-ui.html"
 		)
 )
+@EnableConfigurationProperties(FinCoreTransactionLimits.class)
 public class AccountsApplication {
 
 	public static void main(String[] args) {

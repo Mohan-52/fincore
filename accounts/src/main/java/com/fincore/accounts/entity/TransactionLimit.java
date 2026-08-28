@@ -1,11 +1,13 @@
 package com.fincore.accounts.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 @Entity
 @Table(name = "transaction_limits")
 @EqualsAndHashCode(callSuper = true)
+@Data
 public class TransactionLimit extends BaseEntity{
 
     @Id

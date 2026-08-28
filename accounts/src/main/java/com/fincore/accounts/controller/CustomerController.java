@@ -1,9 +1,7 @@
 package com.fincore.accounts.controller;
 
-import com.fincore.accounts.dto.CustomerDto;
-import com.fincore.accounts.dto.CustomerStatusDto;
-import com.fincore.accounts.dto.ErrorResponseDto;
-import com.fincore.accounts.dto.ResponseDto;
+import com.fincore.accounts.dto.*;
+import com.fincore.accounts.entity.Accounts;
 import com.fincore.accounts.entity.Customer;
 import com.fincore.accounts.service.ICustomersService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -62,6 +60,11 @@ public class CustomerController {
     public ResponseDto updateCustomerStatus(@PathVariable Long customerId, @RequestBody CustomerStatusDto statusDto){
         iCustomersService.updateCustomerStatus(customerId, statusDto.status());
         return new ResponseDto(HttpStatus.OK.getReasonPhrase(), "Status successfully updated");
+    }
+
+    @GetMapping("/{customerId}/accounts")
+    public List<AccountsResponseDto> getCustomersAccounts(@PathVariable Long customerId){
+        return iCustomersService.getCustomerAccounts(customerId);
     }
 
 
