@@ -17,11 +17,11 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 @OpenAPIDefinition(
 		info = @Info(
 				title = "Accounts microservice REST API Documentation",
-				description = "EazyBank Accounts microservice REST API Documentation",
+				description = "FIncore Accounts microservice REST API Documentation",
 				version = "v1",
 				contact = @Contact(
-						name = "Madan Reddy",
-						email = "tutor@eazybytes.com",
+						name = "Mohana Veera Sai Gurraju",
+						email = "mohanaoruganti52@gmail.com",
 						url = "https://www.eazybytes.com"
 				),
 				license = @License(
@@ -30,8 +30,8 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 				)
 		),
 		externalDocs = @ExternalDocumentation(
-				description =  "EazyBank Accounts microservice REST API Documentation",
-				url = "https://www.eazybytes.com/swagger-ui.html"
+				description =  "Fincore Accounts microservice REST API Documentation",
+				url = ""
 		)
 )
 @EnableConfigurationProperties(FinCoreTransactionLimits.class)

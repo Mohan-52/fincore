@@ -11,4 +11,6 @@ public interface IAccountsService {
     Accounts createAccount(CreateAccountRequestDto request);
     AccountsResponseDto getAccountById(String accountNumber);
     Accounts updateAccountStatus(String accountNumber, AccountStatus status);
+    void debit(Long accountId, Long amount);
+    void credit(Long accountId, Long amount);
 }

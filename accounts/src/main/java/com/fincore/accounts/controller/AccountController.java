@@ -51,9 +51,4 @@ public class AccountController {
         return new ResponseEntity<>(new ResponseDto(HttpStatus.OK.getReasonPhrase(), "Account successfully updated with status "+savedAccount.getStatus().toString()), HttpStatus.OK);
     }
 
-
-
-
-
-
 }

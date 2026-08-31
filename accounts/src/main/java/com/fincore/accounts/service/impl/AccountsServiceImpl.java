@@ -90,4 +90,52 @@ public class AccountsServiceImpl implements IAccountsService {
                 accountId
         );
     }
+
+    @Override
+    @Transactional
+    public void debit(Long accountId, Long amount) {
+
+        Accounts account = accountsRepository.findById(accountId)
+                .orElseThrow(() ->
+                       new ResourceNotFoundException("Account", "account id", accountId.toString()));
+
+        if (account.getStatus() != AccountStatus.ACTIVE) {
+            throw new IllegalStateException(
+                    "Account is not active"
+            );
+        }
+
+        if (account.getCurrentBalance() < amount) {
+            throw new IllegalStateException(
+                    "Insufficient available balance"
+            );
+        }
+
+        account.setCurrentBalance(
+                account.getCurrentBalance() - amount
+        );
+
+        accountsRepository.save(account);
+    }
+
+    @Override
+    @Transactional
+    public void credit(Long accountId, Long amount) {
+
+        Accounts account = accountsRepository.findById(accountId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Account", "account id", accountId.toString()));
+
+        if (account.getStatus() != AccountStatus.ACTIVE) {
+            throw new IllegalStateException(
+                    "Account is not active"
+            );
+        }
+
+        account.setCurrentBalance(
+                account.getCurrentBalance() + amount
+        );
+
+        accountsRepository.save(account);
+    }
 }

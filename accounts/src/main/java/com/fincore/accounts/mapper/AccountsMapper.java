@@ -20,7 +20,9 @@ public class AccountsMapper {
     }
 
     public static AccountsResponseDto mapTODto(Accounts accounts){
-        AccountsResponseDto response=new AccountsResponseDto(accounts.getAccountNumber(),
+        AccountsResponseDto response=new AccountsResponseDto(
+                accounts.getId(),
+                accounts.getAccountNumber(),
                 accounts.getCustomerId(),
                 accounts.getAccountType(),
                 accounts.getStatus(),
