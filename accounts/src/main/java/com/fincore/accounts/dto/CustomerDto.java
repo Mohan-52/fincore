@@ -9,6 +9,8 @@ import java.time.LocalDate;
 
 public record CustomerDto(
 
+        Long customerId,
+
         @NotBlank(message = "First name cannot be blank")
         String firstName,
 

@@ -4,60 +4,78 @@ spring:
   application:
     name: cards
 
-  profiles:
-    active: "prod"
-
-
   datasource:
-    url: jdbc:postgresql://localhost:5433/cards_db
+    url: jdbc:postgresql://localhost:5432/cards_db
     username: postgres
     password: King@2025
-
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
 
-  config:
-    import: "optional:configserver:http://localhost:8071/"
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: "*"
-  endpoint:
-    shutdown:
-      access: unrestricted
-  info:
-    env:
-      enabled: true
-  metrics:
-    tags:
-      application: ${spring.application.name}
-
 eureka:
   instance:
     preferIpAddress: true
   client:
-    fetchRegistry: true
     registerWithEureka: true
+    fetchRegistry: true
     serviceUrl:
-      defaultZone: http://localhost:8070/eureka/
+      defaultZone: http://localhost:8070/eureka
 
-info:
-  app:
-    name: "cards"
-    description: "Fincore cards application"
-    version: "1.0.0"
-
-logging:
-  level:
-    com:
-      fincore:
-        cards: DEBUG
-  pattern:
-    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
+#  profiles:
+#    active: "prod"
+#
+#
+#  datasource:
+#    url: jdbc:postgresql://localhost:5433/cards_db
+#    username: postgres
+#    password: King@2025
+#
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+#
+#  config:
+#    import: "optional:configserver:http://localhost:8071/"
+#
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: "*"
+#  endpoint:
+#    shutdown:
+#      access: unrestricted
+#  info:
+#    env:
+#      enabled: true
+#  metrics:
+#    tags:
+#      application: ${spring.application.name}
+#
+#eureka:
+#  instance:
+#    preferIpAddress: true
+#  client:
+#    fetchRegistry: true
+#    registerWithEureka: true
+#    serviceUrl:
+#      defaultZone: http://localhost:8070/eureka/
+#
+#info:
+#  app:
+#    name: "cards"
+#    description: "Fincore cards application"
+#    version: "1.0.0"
+#
+#logging:
+#  level:
+#    com:
+#      fincore:
+#        cards: DEBUG
+#  pattern:
+#    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
 
 
 

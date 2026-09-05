@@ -22,6 +22,7 @@ public class CustomerMapper {
 
     public static CustomerDto mapToDto(Customer customer){
        return new CustomerDto(
+               customer.getId(),
                customer.getFirstName(),
                customer.getLastName(),
                customer.getEmail(),

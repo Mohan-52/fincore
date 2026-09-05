@@ -37,6 +37,71 @@ public class TransactionServiceImpl implements ITransactionService {
     private final TransactionRepository transactionRepository;
     private final AccountsClient accountsClient;
 
+    private Optional<Transaction> findExistingTransaction(
+            String idempotencyKey) {
+
+        return transactionRepository
+                .findByIdempotencyKey(idempotencyKey);
+    }
+
+    private void markAsProcessing(Transaction transaction) {
+
+        transaction.setStatus(TransactionStatus.PROCESSING);
+
+        transactionRepository.save(transaction);
+    }
+
+    private void markAsCompleted(Transaction transaction) {
+
+        transaction.setStatus(TransactionStatus.COMPLETED);
+        transaction.setCompletedAt(LocalDateTime.now());
+
+        transactionRepository.save(transaction);
+    }
+
+    private void markAsFailed(
+            Transaction transaction,
+            String failureReason) {
+
+        transaction.setStatus(TransactionStatus.FAILED);
+        transaction.setFailureReason(failureReason);
+
+        transactionRepository.save(transaction);
+    }
+
+    private void validateIdempotencyKey(String idempotencyKey) {
+
+        if (idempotencyKey == null || idempotencyKey.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Idempotency-Key is required"
+            );
+        }
+    }
+
+    private Transaction createTransaction(
+            String idempotencyKey,
+            Long sourceAccountId,
+            Long destinationAccountId,
+            Long beneficiaryId,
+            TransactionType transactionType,
+            Long amount,
+            String currency,
+            String description) {
+
+        return Transaction.builder()
+                .transactionReference(generateTransactionReference())
+                .sourceAccountId(sourceAccountId)
+                .destinationAccountId(destinationAccountId)
+                .beneficiaryId(beneficiaryId)
+                .transactionType(transactionType)
+                .amount(amount)
+                .currency(currency)
+                .status(TransactionStatus.INITIATED)
+                .description(description)
+                .idempotencyKey(idempotencyKey)
+                .build();
+    }
+
 
     @Override
     @Transactional

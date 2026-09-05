@@ -3,13 +3,16 @@ package com.fincore.accounts.service.impl;
 
 import com.fincore.accounts.constants.AccountStatus;
 import com.fincore.accounts.constants.CustomerStatus;
+import com.fincore.accounts.dto.AccountDetailsDto;
 import com.fincore.accounts.dto.AccountsResponseDto;
 import com.fincore.accounts.dto.CreateAccountRequestDto;
 import com.fincore.accounts.entity.Accounts;
+import com.fincore.accounts.entity.Customer;
 import com.fincore.accounts.exception.InvalidStatusTransitionException;
 import com.fincore.accounts.exception.ResourceAlreadyExistsException;
 import com.fincore.accounts.exception.ResourceNotFoundException;
 import com.fincore.accounts.mapper.AccountsMapper;
+import com.fincore.accounts.mapper.CustomerMapper;
 import com.fincore.accounts.repository.AccountsRepository;
 import com.fincore.accounts.repository.CustomerRepository;
 import com.fincore.accounts.service.IAccountsService;
@@ -55,7 +58,7 @@ public class AccountsServiceImpl implements IAccountsService {
     }
 
     @Override
-    public AccountsResponseDto getAccountById(String accountNumber) {
+    public AccountsResponseDto getAccountByAccNum(String accountNumber) {
         return AccountsMapper.mapTODto(accountsRepository.findByAccountNumber(accountNumber)
                 .orElseThrow(()-> new ResourceNotFoundException("Account", "account number", accountNumber)));
     }
@@ -69,6 +72,37 @@ public class AccountsServiceImpl implements IAccountsService {
         accounts.setStatus(status);
         return accountsRepository.save(accounts);
 
+    }
+
+    @Override
+    public AccountDetailsDto getAccountDetails(String accountNumber) {
+
+        Accounts account = accountsRepository
+                .findByAccountNumber(accountNumber)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Account",
+                                "account number",
+                                accountNumber
+                        ));
+
+        Customer customer = customerRepository
+                .findById(account.getCustomerId())
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Customer",
+                                "customer id",
+                                account.getCustomerId().toString()
+                        ));
+
+        return new AccountDetailsDto(AccountsMapper.mapTODto(account), CustomerMapper.mapToDto(customer));
+    }
+
+    @Override
+    public AccountsResponseDto getAccountById(Long id) {
+        Accounts accounts= accountsRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("Account", "account id", id.toString()));
+        return AccountsMapper.mapTODto(accounts);
     }
 
     public void validateAccountStatus(AccountStatus current, AccountStatus requested){

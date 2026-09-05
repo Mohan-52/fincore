@@ -1,5 +1,6 @@
 package com.fincore.accounts.controller;
 
+import com.fincore.accounts.dto.AccountsResponseDto;
 import com.fincore.accounts.dto.BalanceOperationRequest;
 import com.fincore.accounts.service.IAccountsService;
 import jakarta.validation.Valid;
@@ -39,5 +40,10 @@ public class InternalAccountController {
         );
 
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/{accountId}")
+   public ResponseEntity<AccountsResponseDto> getAccount(@PathVariable Long accountId){
+        return ResponseEntity.ok(accountsService.getAccountById(accountId));
     }
 }

@@ -71,4 +71,6 @@ public class Transaction extends BaseEntity{
 
     @Column(name = "completed_at")
     private LocalDateTime completedAt;
+
+    private String failureReason;
 }

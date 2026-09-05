@@ -1,33 +1,17 @@
 package com.fincore.cards.service;
 
-
-import com.fincore.cards.dto.CardsDto;
+import com.fincore.cards.constants.CardStatus;
+import com.fincore.cards.dto.CardIssuanceRequest;
+import com.fincore.cards.dto.CardResponse;
+import com.fincore.cards.dto.ChangePinRequestDto;
+import com.fincore.cards.dto.SetPinRequestDto;
 
 public interface ICardsService {
-    /**
-     *
-     * @param mobileNumber - Mobile Number of the Customer
-     */
-    void createCard(String mobileNumber);
-
-    /**
-     *
-     * @param mobileNumber - Input mobile Number
-     *  @return Card Details based on a given mobileNumber
-     */
-    CardsDto fetchCard(String mobileNumber);
-
-    /**
-     *
-     * @param cardsDto - CardsDto Object
-     * @return boolean indicating if the update of card details is successful or not
-     */
-    boolean updateCard(CardsDto cardsDto);
-
-    /**
-     *
-     * @param mobileNumber - Input Mobile Number
-     * @return boolean indicating if the delete of card details is successful or not
-     */
-    boolean deleteCard(String mobileNumber);
+    CardResponse issueCard(CardIssuanceRequest request);
+    void activateCard(String cardNumber);
+    CardResponse getCardDetails(String cardNumber);
+    CardResponse getCardDetailsByCustomer(Long customerId);
+    CardResponse updateCardStatus(CardStatus status, String cardNumber);
+    void setPin(SetPinRequestDto request);
+    void changePin(ChangePinRequestDto request);
 }

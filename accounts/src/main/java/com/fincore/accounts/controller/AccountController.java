@@ -42,13 +42,19 @@ public class AccountController {
 
     @GetMapping("/{accountNumber}")
     public AccountsResponseDto getAccount(@PathVariable String accountNumber){
-        return iAccountsService.getAccountById(accountNumber);
+        return iAccountsService.getAccountByAccNum(accountNumber);
     }
 
     @PatchMapping("/{accountNumber}/status")
     public ResponseEntity<ResponseDto> updateAccountStatus(@PathVariable String accountNumber, @RequestBody AccountStatusDto request){
         Accounts savedAccount= iAccountsService.updateAccountStatus(accountNumber, request.accountStatus());
         return new ResponseEntity<>(new ResponseDto(HttpStatus.OK.getReasonPhrase(), "Account successfully updated with status "+savedAccount.getStatus().toString()), HttpStatus.OK);
+    }
+
+    @GetMapping("/{accountNumber}/details")
+    public ResponseEntity<AccountDetailsDto> getAccountDetails(
+            @PathVariable String accountNumber) {
+        return ResponseEntity.ok(iAccountsService.getAccountDetails(accountNumber));
     }
 
 }

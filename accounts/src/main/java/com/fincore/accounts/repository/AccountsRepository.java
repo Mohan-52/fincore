@@ -13,4 +13,5 @@ public interface AccountsRepository extends JpaRepository<Accounts, Long> {
     boolean existsByCustomerIdAndAccountType(Long customerId, AccountType type);
     Optional<Accounts> findByAccountNumber(String accountNumber);
     List<Accounts> findByCustomerId(Long customerId);
+//    Optional<Accounts> findById(Long id);
 }

@@ -12,3 +12,5 @@ public record AccountsResponseDto(
         Long balance,
         String currency
 ) {}
+
+
