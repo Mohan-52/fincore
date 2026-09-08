@@ -47,17 +47,17 @@ about what is implemented versus what is planned.
 
 ## Why This Project Exists
 
-The foundation of this repository was built while following the **EazyBytes Spring Boot
-Microservices** course: three CRUD services behind a gateway, with Config Server, Eureka,
-Resilience4j, Keycloak, Kafka/RabbitMQ streaming and a Grafana observability stack.
+The repository started as a microservices foundation: three CRUD services behind a gateway,
+with Config Server, Eureka, Resilience4j, Keycloak, Kafka/RabbitMQ streaming and a Grafana
+observability stack.
 
 That base is deliberately generic. FinCore is the ongoing work of turning it into something
 that behaves like a bank: real account lifecycles, balance movement with idempotency
 guarantees, per-account transaction limits, verified beneficiaries, card issuance with PIN
 security, and a loan origination flow.
 
-The `main` branch preserves the course-based implementation. `feature/fincore-enhancements` is
-where the domain modelling, new services and API redesign happen independently.
+The `main` branch preserves that base implementation. `feature/fincore-enhancements` is where
+the domain modelling, new services and API redesign happen.
 
 ---
 
@@ -405,10 +405,10 @@ no Docker daemon needed at build time.
 
 ### Base implementation — `main`
 
-The `main` branch is the microservices foundation built while following the EazyBytes course:
-accounts, cards and loans as thin CRUD services over a shared DTO shape, plus the platform
-services (Config Server, Eureka, Gateway with Keycloak and Resilience4j), a Spring Cloud Stream
-message service, and the Docker Compose + Grafana observability stack.
+The `main` branch is the original microservices foundation: accounts, cards and loans as thin
+CRUD services over a shared DTO shape, plus the platform services (Config Server, Eureka,
+Gateway with Keycloak and Resilience4j), a Spring Cloud Stream message service, and the Docker
+Compose + Grafana observability stack.
 
 ### Independent enhancements — `feature/fincore-enhancements`
 
@@ -441,7 +441,7 @@ Legend: 🟢 Completed · 🟡 In Progress · 🔴 Planned
 
 ```text
 main
-  ↓  Base microservices implementation (EazyBytes course foundation)
+  ↓  Base microservices implementation
   ↓  accounts / cards / loans CRUD · gateway · config · discovery · streaming · observability
   ↓
 feature/fincore-enhancements
@@ -736,7 +736,7 @@ Stated openly rather than glossed over — several are the roadmap's starting po
 - **Config Server is not consumed by the business services on the enhancement branch** — the
   `spring.config.import` lines are commented out during the domain rewrite, so services read
   their local `application.yaml` and register with Eureka directly. The Config Server itself
-  still points at the upstream course config repository.
+  still points at an external Git repository rather than a FinCore-owned config repo.
 - **Event pipeline is disconnected** — the `message` service consumer exists, but the
   accounts-side publisher was removed during the rewrite.
 - **Transaction service is not fully onboarded** — no Actuator, springdoc, Jib config, Compose
@@ -781,9 +781,3 @@ For a Java Backend / Spring Boot / Microservices role, this repository shows han
   with health-gated startup ordering
 - **Engineering judgement** — reading an existing codebase, rewriting it toward a real domain
   model, and being precise about what is finished versus what is still in progress
-
----
-
-<sub>The base implementation on <code>main</code> was built while following the EazyBytes Spring
-Boot Microservices course. The banking domain model, the transaction service and the
-architecture work on <code>feature/fincore-enhancements</code> are developed independently.</sub>
