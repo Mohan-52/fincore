@@ -4,62 +4,81 @@ spring:
   application:
     name: loans
 
-  profiles:
-    active: "prod"
-
-
-
   datasource:
-    url: jdbc:postgresql://localhost:5433/loans_db
+    url: jdbc:postgresql://localhost:5432/loans_db
     username: postgres
     password: King@2025
-
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
 
-  config:
-    import: "optional:configserver:http://localhost:8071/"
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: "*"
-  endpoint:
-    shutdown:
-      access: unrestricted
-  info:
-    env:
-      enabled: true
-  metrics:
-    tags:
-      application: ${spring.application.name}
-
-
-
-
 eureka:
-  client:
-    fetchRegistry: true
-    registerWithEureka: true
-    serviceUrl:
-      defaultZone: http://localhost:8070/eureka/
-
   instance:
     preferIpAddress: true
+  client:
+    registerWithEureka: true
+    fetchRegistry: true
+    serviceUrl:
+      defaultZone: http://localhost:8070/eureka
 
-info:
-  app:
-    name: "loans"
-    description: "fincore loans applications"
-    version: "1.0.0"
-
-logging:
-  level:
-    com:
-      fincore:
-        loans: DEBUG
-  pattern:
-    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
+#
+#  profiles:
+#    active: "prod"
+#
+#
+#
+#  datasource:
+#    url: jdbc:postgresql://localhost:5433/loans_db
+#    username: postgres
+#    password: King@2025
+#
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+#
+#  config:
+#    import: "optional:configserver:http://localhost:8071/"
+#
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: "*"
+#  endpoint:
+#    shutdown:
+#      access: unrestricted
+#  info:
+#    env:
+#      enabled: true
+#  metrics:
+#    tags:
+#      application: ${spring.application.name}
+#
+#
+#
+#
+#eureka:
+#  client:
+#    fetchRegistry: true
+#    registerWithEureka: true
+#    serviceUrl:
+#      defaultZone: http://localhost:8070/eureka/
+#
+#  instance:
+#    preferIpAddress: true
+#
+#info:
+#  app:
+#    name: "loans"
+#    description: "fincore loans applications"
+#    version: "1.0.0"
+#
+#logging:
+#  level:
+#    com:
+#      fincore:
+#        loans: DEBUG
+#  pattern:
+#    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
