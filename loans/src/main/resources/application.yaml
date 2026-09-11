@@ -82,3 +82,13 @@ eureka:
 #        loans: DEBUG
 #  pattern:
 #    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
+
+fincore:
+  loans:
+    penalty:
+      # Percent of the unpaid EMI charged once when an installment goes overdue.
+      # Project-specific rule, not a real banking charge.
+      percentage: 2.00
+    auto-debit:
+      cron: "0 0 2 * * *"
+      zone: "Asia/Kolkata"

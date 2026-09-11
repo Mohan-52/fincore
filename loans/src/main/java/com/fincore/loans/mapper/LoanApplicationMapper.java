@@ -7,6 +7,7 @@ public class LoanApplicationMapper {
     public static LoanApplicationResponseDto mapToDto(LoanApplication request){
         return new LoanApplicationResponseDto(
                 request.getApplicationNumber(),
+                request.getAccountNumber(),
                 request.getLoanType(),
                 request.getRequestedAmount(),
                 request.getTenureMonths(),
@@ -14,7 +15,9 @@ public class LoanApplicationMapper {
                 request.getCreditScore(),
                 request.getRiskLevel(),
                 request.getStatus(),
-                request.getAppliedAt()
+                request.getAppliedAt(),
+                request.getReviewedAt(),
+                request.getRejectionReason()
         );
     }
 }

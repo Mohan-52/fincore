@@ -17,4 +17,6 @@ public interface LoanApplicationRepository extends JpaRepository<LoanApplication
     Optional<LoanApplication> findByApplicationNumber(String applicationNum);
 
     List<LoanApplication> findByCustomerId(Long id);
+
+    List<LoanApplication> findByAccountNumberOrderByIdDesc(String accountNumber);
 }

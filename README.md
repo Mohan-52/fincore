@@ -722,6 +722,7 @@ Everything in this section is **planned, not implemented**.
 - Grafana dashboards and alert rules committed alongside the datasource provisioning
 
 ---
+<!--
 
 ## Known Gaps
 
@@ -753,6 +754,8 @@ Stated openly rather than glossed over — several are the roadmap's starting po
 - **Redis has no Compose entry** despite the gateway depending on it.
 
 ---
+
+-->
 
 ## What This Project Demonstrates
 

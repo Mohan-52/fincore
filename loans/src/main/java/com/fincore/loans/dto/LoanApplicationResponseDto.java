@@ -8,12 +8,15 @@ import java.time.LocalDateTime;
 
 public record LoanApplicationResponseDto(
         String loanApplicationNumber,
-    LoanType loanType,
-    Long amount,
-    int tenure,
-    Long income,
-    int creditScore,
-    RiskLevel riskLevel,
-    LoanApplicationStatus status,
-    LocalDateTime appliedDate
+        String accountNumber,
+        LoanType loanType,
+        Long amount,
+        Integer tenure,
+        Long income,
+        Integer creditScore,
+        RiskLevel riskLevel,
+        LoanApplicationStatus status,
+        LocalDateTime appliedDate,
+        LocalDateTime reviewedDate,
+        String rejectionReason
 ) {}
